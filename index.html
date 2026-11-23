@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Three Pane Layout</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .top-menu {
+            height: 34px;
+            background-color: #212529;
+        }
+
+        .left-menu {
+            position: relative;
+            width: 17%;
+            flex-shrink: 0;
+            border-right: 1px solid #999;
+            background-color: white;
+            transition: width 0.3s;
+        }
+
+        .left-menu.small {
+            width: 10%;
+        }
+
+        .main-panel {
+            flex: 1;
+            min-width: 0;
+            background-color: white;
+            overflow-y: auto;
+        }
+
+        .nav-link {
+            color: #212529;
+            padding: 2px 16px;
+            font-size: 22px;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #0d6efd;
+        }
+
+        .submenu .nav-link {
+            padding-left: 35px;
+            font-size: 18px;
+        }
+
+        .main-text {
+            font-size: 22px;
+            line-height: 1.55;
+            padding: 0 16px;
+        }
+
+        /* Circular Arrow Button */
+        .toggle-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 28px;
+            height: 28px;
+            border: 1px solid #999;
+            border-radius: 50%;
+            background: white;
+            color: #212529;
+            cursor: pointer;
+            z-index: 10;
+            padding: 0;
+        }
+
+        /* Leave space for the arrow above the menu items */
+        .left-menu nav {
+            margin-top: 35px;
+        }
+    </style>
+</head>
+
+<body class="d-flex flex-column">
+
+    <!-- Top Menu -->
+    <header class="top-menu d-flex justify-content-end align-items-center px-3">
+        <a href="#" class="text-white text-decoration-none fs-5">
+            Top Menu...
+        </a>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="container-fluid flex-grow-1 p-0">
+        <div class="row g-0 h-100">
+
+            <!-- Left Navigation Panel -->
+            <aside class="left-menu col-auto d-flex flex-column">
+
+                <nav class="nav flex-column pt-1">
+
+                    <a href="#menu1" class="nav-link active"
+                       data-bs-toggle="tab">
+                        Menu 1
+                    </a>
+
+                    <!-- Menu 2 Collapse -->
+                    <a class="nav-link"
+                       data-bs-toggle="collapse"
+                       href="#menuTwo"
+                       role="button"
+                       aria-expanded="false"
+                       aria-controls="menuTwo">
+                        Menu 2
+                    </a>
+
+                    <!-- Submenu -->
+                    <div class="collapse submenu" id="menuTwo">
+
+                        <a href="#menu21" class="nav-link"
+                           data-bs-toggle="tab">
+                            Menu 2.1
+                        </a>
+
+                        <a href="#menu22" class="nav-link"
+                           data-bs-toggle="tab">
+                            Menu 2.2
+                        </a>
+
+                    </div>
+
+                    <a href="#menu3" class="nav-link"
+                       data-bs-toggle="tab">
+                        Menu 3
+                    </a>
+
+                </nav>
+
+                <!-- Arrow Button -->
+                <button class="toggle-btn" id="toggleBtn"
+                        onclick="toggleMenu()">←</button>
+
+            </aside>
+
+            <!-- Main Content Panel -->
+            <main class="main-panel col d-flex flex-column tab-content">
+
+                <!-- Menu 1 -->
+                <div class="tab-pane fade show active" id="menu1">
+                    <div class="main-text">
+                        <p>
+                            Lorem Ipsum is a type of placeholder text commonly
+                            used in the design and publishing industries.
+                            It helps designers focus on the layout of a page
+                            without being distracted by the actual content.
+                        </p>
+
+                        <p>
+                            It has been used for many years as a standard
+                            example of text when creating websites,
+                            documents, and other digital designs.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Menu 2.1 -->
+                <div class="tab-pane fade" id="menu21">
+                    <div class="main-text">
+                        <p>
+                            One important purpose of Lorem Ipsum is to prevent
+                            readers from focusing too much on the meaning of
+                            the text while looking at a page's layout.
+                        </p>
+
+                        <p>
+                            When people read meaningful content, they may
+                            become distracted by the words instead of noticing
+                            the arrangement, spacing, and overall appearance
+                            of the page.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Menu 2.2 -->
+                <div class="tab-pane fade" id="menu22">
+                    <div class="main-text">
+                        <p>
+                            Lorem Ipsum has a more-or-less normal distribution
+                            of letters, making it look like readable English.
+                            This makes it useful as sample text for website
+                            layouts and other design projects.
+                        </p>
+
+                        <p>
+                            It is often preferred over repeating phrases such
+                            as "Content here, content here" because it creates
+                            a more natural appearance and allows designers
+                            to see how a page will look with text.
+                        </p>
+
+                        <p>
+                            Many desktop publishing packages and web page
+                            editors use Lorem Ipsum as their default
+                            model text.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Menu 3 -->
+                <div class="tab-pane fade" id="menu3">
+                    <div class="main-text">
+                        <p>
+                            Various versions of Lorem Ipsum have evolved
+                            over the years. Some changes happened by accident,
+                            while others were made intentionally.
+                        </p>
+
+                        <p>
+                            Some versions even include humorous or unusual
+                            words and phrases, often called injected humour.
+                            Despite these variations, Lorem Ipsum remains
+                            widely used as placeholder text in design and
+                            publishing.
+                        </p>
+                    </div>
+                </div>
+
+            </main>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Menu Toggle -->
+    <script>
+        function toggleMenu() {
+            const menu = document.querySelector(".left-menu");
+            const button = document.getElementById("toggleBtn");
+
+            menu.classList.toggle("small");
+
+            button.textContent =
+                menu.classList.contains("small") ? "→" : "←";
+        }
+    </script>
+
+</body>
+</html>
